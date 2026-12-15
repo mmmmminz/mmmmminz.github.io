@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103b33">
+<title>雪茄图鉴｜三层结构与六种尺寸</title>
+<meta name="description" content="用一张剖面图辨认茄衣、茄套与茄芯。按同一比例查看六种常见雪茄尺寸，点选任意两种比较长度和直径。">
+<style>
+:root{--green:#133e34;--paper:#faf7ef;--gold:#edc487;--copper:#874923;--line:#d6d0bf;--serif:'Songti SC','STSong','Noto Serif CJK SC',serif}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.8 'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;background:var(--paper);color:#2e3b35}
+a{color:inherit;text-underline-offset:5px}
+a:hover{text-decoration:underline}
+header,article,section,footer{width:min(1100px,90%);margin:auto}
+header,footer,.brand,nav,.spec,.selects{display:flex;align-items:center}
+header,footer,.spec{justify-content:space-between}
+header,footer{padding:23px 0}
+header{border-bottom:1px solid #ffffff42}
+header a,footer a{text-decoration:none}
+.brand{font:700 23px var(--serif);gap:10px;letter-spacing:2px}
+.brand svg{width:32px;height:36px}
+.brand small,.overline{font:600 12px/1.4 Georgia,serif;letter-spacing:.16em;color:var(--gold)}
+.brand small{border-left:1px solid #e8daba77;padding-left:14px;margin-left:4px}
+nav{gap:28px;font-size:15px}
+.top{background:radial-gradient(ellipse at 66% 38%,#235248,#0d332c 85%);color:var(--paper)}
+article{padding:56px 0 45px}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2{font:700 clamp(34px,4vw,56px)/1.35 var(--serif);margin:12px 0 16px}
+.head{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:3%}
+.head p{color:#ece7d6;max-width:22em}
+figure svg{display:block;width:100%;height:auto}
+dl{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:5%}
+dl>div{border-top:1px solid #ffffff42;padding-top:20px}
+dt{font:700 23px/1.5 var(--serif);margin-bottom:6px}
+dt span{color:var(--gold);font:italic 18px/1.5 Georgia,serif;margin-left:.6em}
+dd{font-size:16px;color:#efebdf}
+section{padding:60px 0 42px}
+section .overline{color:var(--copper)}
+h2{font-size:clamp(28px,3.2vw,42px);color:var(--green)}
+.selects{gap:14px;flex-wrap:wrap;margin:23px 0 12px}
+label{font-size:15px;color:var(--copper);font-weight:700}
+select{max-width:100%;border:1px solid #bcb29c;border-radius:4px;background:#fffdf7;color:var(--green);font:17px Georgia,serif;padding:10px 26px 10px 12px;cursor:pointer;margin-left:9px}
+select:focus-visible{outline:2px solid var(--copper)}
+output{display:block;margin:14px 0 24px;font-size:17px;color:var(--green);font-weight:600;min-height:1.8em}
+.rows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:29% minmax(0,1fr);align-items:center;padding:16px 0;border-bottom:1px solid var(--line);gap:2%}
+.spec{flex-direction:column;align-items:start}
+.spec span{font:600 21px/1.5 Georgia,serif;color:var(--green)}
+.spec small,.notes,footer{font-size:14px;color:#655e50}
+.spec small{white-space:nowrap}
+.ruler{background:linear-gradient(to right,#bda68055 1px,transparent 1px) 0 50% /10% 100%;padding:6px 0;border-right:1px solid #bda68055}
+.roll{background:linear-gradient(90deg,transparent 5%,#2f160552 5.1%,transparent 5.45% 6%,#2f160580 6.1%,transparent 6.45% 14%,#c09455 14% 14.6%,#183e34 14.6% 24%,#c09455 24% 24.6%,transparent 24.6%),repeating-linear-gradient(56deg,transparent 0 15%,#3019074a 15.3%,transparent 15.8% 30%),linear-gradient(#5d321f,#ac7147 27%,#844626 62%,#442517);border-radius:5% .7% .7% 5% / 49% 10% 10% 49%;box-shadow:0 3px 5px #52371924}
+.active{order:-1;background:linear-gradient(90deg,#ece8d7aa,transparent)}
+.active .spec span:before{content:attr(data-mark);color:#fff;background:var(--green);font:600 13px/1 Georgia,serif;margin-right:9px;display:inline-block;padding:5px 7px;vertical-align:3px}
+.first{order:-2}
+.notes{margin-top:17px}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:38px 0;border-block:1px solid var(--line);padding:26px 0}
+h3{font:700 21px/1.5 var(--serif);color:var(--green);margin-bottom:8px}
+footer{border-top:1px solid var(--line)}
+footer a{color:var(--green)}
+@media(max-width:960px){
+.row{grid-template-columns:35% minmax(0,1fr)}
+.spec small{font-size:13px}
+.head{grid-template-columns:40% 1fr}
+}
+@media(max-width:760px){
+body{font-size:16px}
+header{padding:16px 0}
+.brand{font-size:20px}
+.brand small{display:none}
+.brand svg{width:25px;height:29px}
+nav{gap:16px;font-size:14px}
+article,section{padding:34px 0}
+.head,.read,.row{display:block}
+.head p{max-width:100%}
+figure{margin:16px auto;max-width:550px}
+dl{display:block;margin-top:18px}
+dl>div{padding:14px 0}
+dl>div:last-child{padding-bottom:0}
+dt{font-size:20px;margin-bottom:3px}
+dd{font-size:15px}
+.read{margin:26px 0}
+.read div+div{margin-top:20px}
+.spec{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:4px 6px;margin-bottom:7px}
+.spec span{font-size:17px}
+.active .spec span:before{font-size:11px;padding:4px 5px;vertical-align:2px;margin-right:6px}
+.spec small{font-size:12px;word-spacing:-1px}
+.row{padding:12px 0}
+.selects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select{margin:3px 0 0;display:block;width:100%;padding:10px 4px;font-size:16px}
+output{font-size:16px;min-height:3.6em;margin-bottom:12px}
+footer{font-size:13px}
+}
+@media print{.selects,nav,footer,output{display:none}.top{print-color-adjust:exact}.row{break-inside:avoid}}
+</style>
+<noscript><style>.selects,output,.interactive{display:none}</style></noscript>
+</head>
+<body id="top">
+<main><div class="top">
+<header>
+<a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 37Q11 22 28 9M8 31C1 14 19 7 33 3C29 18 29 35 8 31ZM15 21L15 12M20 16L28 15M12 25L22 24"/></svg>雪茄<small>CIGAR NOTES</small></a>
+<nav><a href="#compare">比尺寸 ↓</a><a href="../">返回教程</a></nav></header>
+<article>
+<div class="head"><div>
+<div class="overline">雪茄图鉴　 /　 01　ANATOMY</div>
+<h1>一支雪茄的三层</h1>
+<p>从茄脚往里看，中心挤在一起的烟叶是茄芯。再往外有两层包裹，先是固定形状的茄套，最外面才是手指摸到的茄衣。</p>
+</div>
+<figure>
+<svg viewBox="0 0 670 330" role="img" aria-label="分层剖面示意。从左到右逐段露出表面的茄衣、中间的茄套和中心折叠的茄芯，层厚经过放大。">
+<defs>
+<linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#703619"/><stop offset=".22" stop-color="#cf9058"/><stop offset=".55" stop-color="#a3582e"/><stop offset=".88" stop-color="#5e2e19"/><stop offset="1" stop-color="#44210e"/></linearGradient>
+<linearGradient id="bind" x2="0" y2="1"><stop stop-color="#95622c"/><stop offset=".22" stop-color="#e4b77a"/><stop offset=".6" stop-color="#b5864c"/><stop offset=".9" stop-color="#704621"/><stop offset="1" stop-color="#9d6d38"/></linearGradient>
+<radialGradient id="core"><stop stop-color="#4b2517"/><stop offset="1" stop-color="#2e170e"/></radialGradient>
+<filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".34 .74" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+<path id="outer" d="M113 88H284C247 114 246 215 284 242H113Q28 242 28 165T113 88Z"/>
+<path id="middle" d="M235 99H444C403 119 402 215 444 231H235Z"/>
+<path id="inner" d="M379 109Q447 114 542 106L594 111V220L394 220Z"/>
+<clipPath id="mask"><use href="#outer"/><use href="#middle"/><use href="#inner"/></clipPath>
+</defs>
+<ellipse cx="284" cy="165" rx="35" ry="77" fill="#45271a" stroke="#ba8250" stroke-width="3"/>
+<ellipse cx="444" cy="165" rx="30" ry="66" fill="#513420" stroke="#d1a360" stroke-width="3"/>
+<use href="#inner" fill="url(#leaf)"/>
+<g fill="none" stroke-linecap="round">
+<path d="M397 130Q465 120 482 125T604 118M380 142C455 150 503 120 602 140M404 158Q460 147 514 163T599 150M405 179Q449 188 510 174T594 173M401 197Q464 189 494 198T593 195M393 207Q536 221 596 208" stroke="#562b16" stroke-width="9"/>
+<path d="M404 125Q465 114 482 119T601 113M413 141C456 145 503 114 602 135M430 152Q460 141 514 157T607 142M413 174Q449 182 510 168T594 167M411 191Q464 183 494 192T593 189M431 204Q536 215 596 202" stroke="#e4ad6a" stroke-width="3"/>
+</g>
+<ellipse cx="594" cy="165" rx="31" ry="55" fill="url(#core)" stroke="#9f5e31" stroke-width="3"/>
+<g fill="none" stroke-linecap="round"><path d="M591 115Q564 138 576 150T581 182Q577 198 595 212M597 116Q618 145 603 161T606 200M604 121Q627 146 611 175T602 209M595 126Q585 139 592 156T588 186Q584 198 597 203M569 161Q578 168 570 181M595 191Q590 181 599 167" stroke="#b67546" stroke-width="4"/><path d="M579 135Q579 159 586 163T586 177M603 129Q608 152 597 155M613 154L617 146M596 213Q600 211 598 207M609 193L616 178" stroke="#edba7c" stroke-width="2"/></g>
+<use href="#middle" fill="url(#bind)" stroke="#e4b173" stroke-width="2"/>
+<path d="M268 188Q356 160 409 99M360 142L367 103M321 166L391 157M351 220Q381 177 409 167M347 108L272 139M268 205L312 194M398 227L410 203" stroke="#764419" stroke-width="2" fill="none"/>
+<path d="M269 189Q356 163 410 101M321 169L391 159M352 222Q382 179 410 169" stroke="#ffda95" stroke-width="1.5" fill="none"/>
+<use href="#outer" fill="url(#leaf)" stroke="#e0a265" stroke-width="2"/>
+<path d="M92 90Q56 160 92 241M102 89Q69 161 102 241M203 88Q168 175 93 240M255 156L199 192L149 241M130 190Q158 171 169 121M129 192L142 154M187 164L232 122M189 162L234 150" fill="none" stroke="#5d3017" stroke-width="2"/>
+<path d="M205 88Q170 175 95 240M257 158L201 194L151 241M131 191Q159 172 170 122M188 165L233 123" stroke="#ffcd8c" opacity=".68" fill="none"/>
+<rect x="27" y="85" width="570" height="160" clip-path="url(#mask)" filter="url(#texture)" opacity=".32" style="mix-blend-mode:overlay"/>
+<g stroke="#f2c990" stroke-width="1.5" fill="none"><path d="M64 51H139V139M294 278H348V185M476 51H528V145"/><g fill="#fff4c6"><circle cx="139" cy="139" r="5"/><circle cx="348" cy="185" r="5"/><circle cx="528" cy="145" r="5"/></g></g>
+<g font-size="27" font-weight="600" fill="#fff3db"><text x="63" y="36">茄衣</text><text x="294" y="313">茄套</text><text x="476" y="36">茄芯</text></g>
+</svg>
+</figure></div>
+<dl>
+<div><dt>茄衣<span>Wrapper</span></dt><dd>顺着茄身斜向的接缝看，能看出外层烟叶是怎样卷上去的。茄衣影响外观，也参与形成风味。</dd></div>
+<div><dt>茄套<span>Binder</span></dt><dd>茄套把松散的茄芯束在一起。图中为看清层次放大了厚度，实际从外面通常看不到它。</dd></div>
+<div><dt>茄芯<span>Filler</span></dt><dd>茄芯占据大部分空间。长芯雪茄用长片烟叶沿茄身排列，短芯雪茄则用较小的烟叶碎片。</dd></div>
+</dl></article>
+</div>
+<section id="compare">
+<div class="overline">雪茄图鉴　 /　 02　FORMATS</div>
+<h2>六种尺寸放在一起看</h2>
+<p>每格代表 20 毫米，所有图形使用同一个比例。<span class="interactive">选两种规格，图表会把它们排到最前面。</span></p>
+<div class="selects">
+<label>规格 A<select id="a"><option value="0">Petit Edmundo</option><option value="1" selected>Robusto</option><option value="2">Petit Corona</option><option value="3">Corona</option><option value="4">Churchill</option><option value="5">Lancero</option></select></label>
+<label>规格 B<select id="b"><option value="0">Petit Edmundo</option><option value="1">Robusto</option><option value="2">Petit Corona</option><option value="3">Corona</option><option value="4" selected>Churchill</option><option value="5">Lancero</option></select></label>
+</div>
+<output for="a b" aria-live="polite"></output>
+<div class="rows"><div class="row" data-length="110" data-ring="52">
+<div class="spec"><span>Petit Edmundo</span><small>110 mm　·　52 环　·　直径 20.64 mm</small></div>
+<div class="ruler"><div class="roll" style="width:55.0%;aspect-ratio:110 / 20.6375"></div></div>
+</div>
+<div class="row" data-length="124" data-ring="50">
+<div class="spec"><span>Robusto</span><small>124 mm　·　50 环　·　直径 19.84 mm</small></div>
+<div class="ruler"><div class="roll" style="width:62.0%;aspect-ratio:124 / 19.84375"></div></div>
+</div>
+<div class="row" data-length="129" data-ring="42">
+<div class="spec"><span>Petit Corona</span><small>129 mm　·　42 环　·　直径 16.67 mm</small></div>
+<div class="ruler"><div class="roll" style="width:64.5%;aspect-ratio:129 / 16.66875"></div></div>
+</div>
+<div class="row" data-length="142" data-ring="42">
+<div class="spec"><span>Corona</span><small>142 mm　·　42 环　·　直径 16.67 mm</small></div>
+<div class="ruler"><div class="roll" style="width:71.0%;aspect-ratio:142 / 16.66875"></div></div>
+</div>
+<div class="row" data-length="178" data-ring="47">
+<div class="spec"><span>Churchill</span><small>178 mm　·　47 环　·　直径 18.65 mm</small></div>
+<div class="ruler"><div class="roll" style="width:89.0%;aspect-ratio:178 / 18.653125"></div></div>
+</div>
+<div class="row" data-length="192" data-ring="38">
+<div class="spec"><span>Lancero</span><small>192 mm　·　38 环　·　直径 15.08 mm</small></div>
+<div class="ruler"><div class="roll" style="width:96.0%;aspect-ratio:192 / 15.081249999999999"></div></div>
+</div></div>
+<p class="notes">屏幕上的图形用来比较比例，不代表实物大小。规格取自 Habanos，同名款在不同厂商之间可能有所差异。直径按环径 × 25.4 ÷ 64 计算，保留两位小数。</p>
+<div class="read">
+<div><h3>长度差不多，粗细呢？</h3><p>Robusto 和 Petit Corona 的长度只差 5 毫米。并排看，反倒是短一点的 Robusto 更粗，环径相差 8，直径相差约 3.2 毫米。</p></div>
+<div><h3>环径相同，长度呢？</h3><p>把 Petit Corona 和 Corona 放在一起看。两者都是 42 环，横截面一样大。多出来的 13 毫米都体现在长度上。</p></div>
+</div>
+<div class="notes">资料来源　Habanos　<a href="https://www.habanos.com/en/glossary/">结构术语</a>　<a href="https://www.habanos.com/en/principal-shapes-sizes/">规格表</a>　<a href="https://www.habanos.com/en/other-methods-of-manufacture/">卷制方式</a></div>
+</section>
+</main>
+<footer><a href="../">← 返回雪茄入门</a><a href="#top">回到顶部 ↑</a></footer>
+<script>
+const rows = Array.from(document.querySelectorAll('.row'));
+const a = document.querySelector('#a'), b = document.querySelector('#b');
+function render() {
+  const first = rows[a.value], second = rows[b.value];
+  const same = first === second;
+  for (const row of rows) {
+    row.classList.toggle('active', row === first || row === second);
+    row.classList.toggle('first', row === first);
+    row.querySelector('span').dataset.mark = row === first ? (same ? 'A/B' : 'A') : 'B';
+  }
+  const length = first.dataset.length - second.dataset.length;
+  const diameter = (first.dataset.ring - second.dataset.ring) * 25.4 / 64;
+  const longer = length ? (length > 0 ? '长 ' : '短 ') + Math.abs(length) + ' 毫米' : '长度相同';
+  const wider = diameter ? (diameter > 0 ? '粗约 ' : '细约 ') + Math.abs(diameter).toFixed(1) + ' 毫米' : '直径相同';
+  document.querySelector('output').textContent = same ? '两边选的是同一种规格，长度和直径都相同。' :
+    '与 ' + b.selectedOptions[0].text + ' 相比，' + a.selectedOptions[0].text + ' ' + longer + '，' + wider + '。';
+}
+a.addEventListener('change', render);
+b.addEventListener('change', render);
+window.addEventListener('pageshow', render);
+render();
+</script>
+</body>
+</html>
