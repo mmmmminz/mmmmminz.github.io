@@ -57,8 +57,8 @@ output{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabula
 blockquote{background:var(--ink);color:#fffaf0;padding:26px 30px;margin:22px 0;font:20px/1.85 var(--serif);border-radius:4px}
 .tag{display:block;color:#ecc894;margin-bottom:10px}
 details{border-bottom:1px solid var(--rule);padding:16px 0}
-details:first-child{padding-top:0}
-details:last-child{border:0;padding-bottom:0}
+#faq details:first-child{padding-top:0}
+#faq details:last-child{border:0;padding-bottom:0}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600;color:var(--ink)}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font:24px/1 Georgia;color:var(--accent)}
@@ -91,8 +91,14 @@ h3{font-size:19px}
 blockquote{font-size:18px;padding:20px}
 .number{font-size:12px}
 }
-@media print{nav,footer a,fieldset,.scale{display:none}section{break-inside:avoid;padding:20px 0}details>*{display:block}blockquote{color:var(--ink)}}
+.comparison{padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:14px}
+.comparison summary{font-size:15px}
+table{width:100%;font-size:clamp(12px,3.4vw,15px);text-align:left;border-collapse:collapse;margin:8px 0}
+td,th{padding:6px 0;border-bottom:1px solid var(--rule)}
+th{color:var(--ink)}
+@media print{nav,footer a,.sizes,.tip,.comparison summary{display:none}section{break-inside:avoid;padding:20px 0}details>*{display:block}blockquote{color:var(--ink)}}
 </style>
+<noscript><style>.sizes,.tip{display:none}.comparison:not([open])>table{display:table}</style></noscript>
 </head>
 <body id="top">
 <header>
@@ -164,7 +170,12 @@ blockquote{font-size:18px;padding:20px}
 <output id="reading" aria-live="polite">长度 124 mm　环径 50　直径 19.84 mm</output>
 </div>
 <p class="tip">点选名称，按相同比例比较三种尺寸。这里采用 Habanos 的规格，各厂商的同名款可能略有差异。屏幕图示并非实物大小。</p>
-<p>试着在 Petit Corona 和 Robusto 之间切换。前者长了 5 毫米，却细了约 3 毫米。<strong>尺寸只能告诉你外形，无法据此判断尼古丁强度。</strong></p>
+<details class="comparison"><summary>三种尺寸对照表</summary>
+<table aria-label="三种雪茄的规格"><thead><tr><th>规格</th><th>长度 (mm)</th><th>环径</th><th>直径 (mm)</th></tr></thead>
+<tbody><tr><td>Petit Corona</td><td>129</td><td>42</td><td>16.67</td></tr>
+<tr><td>Robusto</td><td>124</td><td>50</td><td>19.84</td></tr>
+<tr><td>Churchill</td><td>178</td><td>47</td><td>18.65</td></tr></tbody></table></details>
+<p>对比一下，Petit Corona 比 Robusto 长了 5 毫米，却细了约 3 毫米。<strong>尺寸只能告诉你外形，无法据此判断尼古丁强度。</strong></p>
 </div>
 </section>
 <section id="steps">
