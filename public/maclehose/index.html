@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103e37">
+<title>麦理浩径一日徒步 · 深圳往返西贡</title>
+<meta name="description" content="从深圳北站、福田或罗湖口岸出发。对照西湾亭和万宜水库东坝两条路线，查看交通、徒步轨迹、海拔、补给和回程时间。">
+<meta property="og:image" content="https://mmmmminz.github.io/maclehose/coast.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23103e37'/%3E%3Ccircle cx='28' cy='12' r='5' fill='%23ffbc59'/%3E%3Cpath d='m4 29 12-17 9 13 4-5 7 9Z' fill='%23fffbe9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="guide.css">
+<script defer src="lib/leaflet.js"></script>
+<script defer src="track.js"></script>
+<script defer src="guide.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="mark" viewBox="0 0 48 44"><circle cx="34" cy="10" r="6" fill="#ffbc58" stroke="none"/><path d="M3 31 19 7l10 15 4-5 12 15M12 28l7-10 6 9M3 35c8 4 13-5 21-1s14 4 21 0M6 41c6 2 13-4 19-1s12 2 16 0"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="nav" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8Z"/></symbol>
+<symbol id="mountain" viewBox="0 0 24 24"><path d="M2 20 12 3l5 9 2-3 4 11Zm6-10 3 2 2-2 3 1"/></symbol>
+</defs></svg>
+<header id="top">
+  <img class="hero" src="coast.webp" alt="从山上望向西贡大浪湾，白色沙滩与青山相接" fetchpriority="high">
+  <div class="wrap">
+    <div class="mast"><a class="logo" href="#top"><svg class="icon"><use href="#mark"/></svg>山海行记</a>
+    <button id="send"><svg class="icon"><use href="#share"/></svg>分享路线</button></div>
+    <div class="cover">
+      <div class="eyebrow"><i></i> HONG KONG &nbsp; / &nbsp; SAI KUNG</div>
+      <h1>麦理浩径</h1>
+      <p>从深圳出发，沿着西贡海岸走一天。</p>
+    </div>
+    <div class="credit"><svg class="icon"><use href="#pin"/></svg>大浪湾 · Tai Long Wan</div>
+  </div>
+</header>
+<main>
+<div class="wrap choose" id="choose">
+  <div class="modes" role="group" aria-label="选择徒步路线">
+    <button data-mode="A" aria-pressed="true">
+      <span class="letter">A</span>
+      <span class="version"><b>精华版</b><small>西湾亭出发</small></span>
+      <span class="stat"><strong>11.2</strong> km<small>5–6 小时 · 中等</small></span>
+      <span class="radio"></span>
+    </button>
+    <button data-mode="B" aria-pressed="false">
+      <span class="letter">B</span>
+      <span class="version"><b>加强版</b><small>东坝出发</small></span>
+      <span class="stat"><strong>约 16</strong> km<small>7–8 小时 · 较难</small></span>
+      <span class="radio"></span>
+    </button>
+  </div>
+  <p class="intro" id="intro"></p>
+  <noscript>请启用 JavaScript 以切换行程。<a href="https://www.lcsd.gov.hk/tc/healthy/hiking/road_sky/road_sky8.html">精华版路线</a> · <a href="https://www.hiking.gov.hk/trail/info/id/d0pFSWc1N1dWdkh3aStSajBvUHlmUT09/map_type/crowd">麦理浩径第二段</a></noscript>
+</div>
+<nav><div class="wrap">
+  <a href="#choose" id="switcher">A 精华版⌄</a>
+  <a href="#travel">去程</a><a href="#trail">地图</a><a href="#walk">徒步</a><a href="#return">回程</a><a href="#cost">预算</a><a href="#gear">清单</a>
+</div></nav>
+<div class="wrap">
+  <section id="travel">
+    <div class="section-top"><h2><span>01</span>从深圳出发</h2><small>周六、周日及香港公众假期</small></div>
+    <div class="origins" role="group" aria-label="选择深圳出发地">
+      <button data-from="north" aria-pressed="true">深圳北站</button><button data-from="futian" aria-pressed="false">福田口岸</button><button data-from="luohu" aria-pressed="false">罗湖口岸</button>
+    </div>
+    <div id="outbound" class="legs"></div>
+    <aside id="busTip"></aside>
+  </section>
+  <section id="trail">
+    <div class="section-top"><h2><span>02</span>徒步地图</h2><a class="download" id="gpx" download><svg class="icon"><use href="#download"/></svg>下载 GPX</a></div>
+    <div class="explore">
+      <div class="atlas">
+        <div class="mapbox">
+          <div id="map" aria-label="麦理浩径徒步轨迹与编号路标"></div>
+          <button id="fit">查看全程</button>
+          <span id="tilemsg" hidden>底图未加载 · 仅显示轨迹</span>
+        </div>
+        <div id="spot" aria-live="polite"></div>
+        <div class="chartwrap">
+          <div class="chartTitle"><b><svg class="icon"><use href="#mountain"/></svg>海拔变化</b><span id="high"></span></div>
+          <div id="elevation"></div>
+        </div>
+        <p class="fine">点地图编号或沿途路标查看位置。轨迹按官方 GPX 简化，距离与海拔为近似值。请以现场标距柱、路牌和临时封路告示为准。</p>
+      </div>
+      <div id="walk">
+        <div class="walktitle"><h3>沿途路标</h3><small>含午餐和拍照时间</small></div>
+        <div id="stages"></div>
+      </div>
+    </div>
+    <aside id="cutoff"></aside>
+    <div class="photos" id="photos"></div>
+  </section>
+  <section id="return">
+    <div class="section-top"><h2><span>03</span>从北潭凹回深圳</h2></div>
+    <div class="legs" id="inbound"></div>
+    <aside><b>错过 289R</b>可搭 94 往西贡市中心，再转 299X 到沙田。若为普通工作日，也走这条回程线。预留额外候车时间，晚点就把晚饭留到过关后。</aside>
+  </section>
+  <section id="cost">
+    <div class="section-top"><h2><span>04</span>一天花多少</h2><small>成人普通等 · 港币</small></div>
+    <div class="calculator">
+      <div>
+        <div class="fields">
+          <label>同行人数<select id="party"><option value="1">1 人</option><option value="2" selected>2 人</option><option value="3">3 人</option><option value="4">4 人</option></select></label>
+          <label>三餐和补给 / 人<input id="meals" type="number" inputmode="numeric" min="0" max="9999" value="200"></label>
+          <label id="taxiField" hidden>去程的士 / 车<input id="taxi" type="number" inputmode="numeric" min="0" max="9999" value="450"></label>
+        </div>
+        <p class="fine" id="formula"></p>
+        <p class="fine" id="budgetTip"></p>
+      </div>
+      <div class="receipt" aria-live="polite"><small>每人预计</small><div>HK$ <strong id="price"></strong></div><p id="total"></p></div>
+    </div>
+  </section>
+  <section id="gear">
+    <div class="section-top"><h2><span>05</span>出发前打包</h2><div><small id="count"></small> <button id="reset">重置</button></div></div>
+    <div id="checklist"></div>
+    <aside><b>安全提醒</b>出发前查<a href="https://www.hko.gov.hk/tc/wxinfo/currwx/fnd.htm">天气</a>、<a href="https://www.hko.gov.hk/sc/wxinfo/dailywx/wxwarntoday.htm">警告</a>和<a href="https://www.td.gov.hk/sc/traffic_notices/index_type_3-district_13.html">西贡交通通告</a>。雷暴、暴雨、酷热或山径封闭时改期。不要把快艇当作固定退路。遇险拨 <a href="tel:999">999</a> 或 <a href="tel:112">112</a>，报最近的标距柱编号和位置。</aside>
+  </section>
+  <details id="refs">
+    <summary>路线依据、班次与照片出处</summary>
+    <p>核对日期为 2026 年 12 月 16 日。时刻表可能调整，行程中列出的到达时间是规划目标。此页按冬季日照安排，其他季节也请查当天的日落时间。</p>
+    <p><b>路线与高程</b>　A 线采用康文署<a href="https://www.lcsd.gov.hk/tc/healthy/hiking/road_sky/road_sky8.html">行山乐 B8</a> 及其<a href="https://www.lcsd.gov.hk/tc/healthy/hiking/gpx.html">轨迹</a>。B 线采用渔护署麦理浩径<a href="https://www.hiking.gov.hk/trail/info/id/VFFUbFFNOXNXTHNWU2FqT09UTjlOZz09/map_type/1">第一段东坝起</a>、<a href="https://www.hiking.gov.hk/trail/info/id/d0pFSWc1N1dWdkh3aStSajBvUHlmUT09/map_type/crowd">第二段至吹筒坳</a>，随后衔接 B8 经咸田湾沙滩的走法。香港旅游发展局《麦理浩径》将东坝起步全程计作约 16 公里，页面轨迹约 15.6 公里。拍照、补给绕行另计。下载文件为本页整理版，未包含实时路况。</p>
+    <p><b>交通</b>　<a href="https://ka.sz.gov.cn/">深圳口岸办</a>　<a href="https://www.mtr.com.hk/ch/customer/jp/index.php">港铁票价</a>　<a href="https://getaroundhongkong.com/zh-hk/bus/299x">299X</a>　<a href="https://www.td.gov.hk/filemanager/sc/content_4796/20251227_nr29_tc.pdf">NR29 时刻表</a>　<a href="https://www.td.gov.hk/sc/traffic_notices/index_id_90321.html">9A 冬季通告</a>　<a href="https://www.td.gov.hk/tc/traffic_notices/index_id_71507.html">289R 班次</a>　<a href="https://getaroundhongkong.com/zh-hk/bus/289r">289R 站点</a>　<a href="https://www.td.gov.hk/sc/transport_in_hong_kong/public_transport/taxi/taxi_fare_of_hong_kong/index.html">的士收费</a>　<a href="https://www.hiking.gov.hk/greentourism?lang=zh-cn">远足安全</a>　<a href="https://www.hko.gov.hk/tc/gts/astron2026/almanac2026_index.htm">天文台年历</a></p>
+    <p><b>沿途照片</b>　来自 Wikimedia Commons。封面<a href="https://commons.wikimedia.org/wiki/File:Tai_Long_Wan_-_Sai_Kung_(Hong_Kong).jpg">大浪湾 · TK</a>、<a href="https://commons.wikimedia.org/wiki/File:Long_Ke_Wan_1.jpg">浪茄湾 · Minghong</a>、<a href="https://commons.wikimedia.org/wiki/File:Ham_Tin_Wan.jpg">咸田湾</a>与<a href="https://commons.wikimedia.org/wiki/File:Chek_Keng.jpg">赤径 · Smallpei</a>，均按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 使用及分享，已缩放、转为 WebP 并按版面裁切。<a href="https://commons.wikimedia.org/wiki/File:Ham_Tin_Wan_beach.jpg">沙滩 · Kaldari</a> 为 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>。地图采用 <a href="lib/leaflet-LICENSE.txt">Leaflet</a> 和 <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>。</p>
+  </details>
+  <footer><a href="#top">回到顶部 ↑</a><span>西贡东郊野公园　·　香港</span></footer>
+</div>
+</main>
+<div id="flash" role="status" hidden></div>
+<dialog id="viewer"><button aria-label="关闭大图">×</button><img alt=""><p></p></dialog>
+</body>
+</html>
