@@ -196,3 +196,10 @@ textarea {background:var(--tile);border:1px solid var(--line);border-radius:8px;
   dialog .legend {font-size:12px;gap:9px}
   .actions button {font-size:14px}
 }
+.hintList {display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px auto}
+.hintList:has(span:nth-child(4)) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:268px;text-align:center}
+.hintList span {border:1px solid var(--line);border-radius:10px;background:var(--tint);color:var(--teal);font:600 21px/1.4 var(--sans);padding:8px 14px;letter-spacing:.025em}
+#previous {color:var(--sub);font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.about {margin:12px 0 6px;font-size:14px;color:var(--sub)}
+.about summary,.about a {cursor:pointer;color:var(--teal)}
+.about summary {padding:6px 0;font-weight:600}

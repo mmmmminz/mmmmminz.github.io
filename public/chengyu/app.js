@@ -1,4 +1,4 @@
-import { LIMIT, dimensions, parseSeed, dateSeed, answerFor, spell, grade, optionsFor, syllable, toneIndex, accented } from './engine.js'
+import { LIMIT, wordCount, dimensions, parseSeed, dateSeed, answerFor, spell, grade, optionsFor, syllable, toneIndex, accented } from './engine.js?v=2'
 import { paint } from './landscape.js'
 
 const $ = id => document.getElementById(id)
@@ -12,7 +12,7 @@ const names = { han: '汉字', initial: '声母', final: '韵母', tone: '声调
 const colors = { hit: '位置正确', near: '位置不对', miss: '未命中' }
 const tones = ['','一声','二声','三声','四声','轻声']
 const guess = $('guess')
-let seed, isDaily, answer, target, historyRows, hints, picks, finished
+let seed, isDaily, answer, target, historyRows, hints, picks, finished, legacy
 let timer, composing = false
 
 function notify(text) {
@@ -197,7 +197,7 @@ function render(reveal = false) {
 }
 
 // Local progress is keyed by effective seed. Daily and explicit date links share a game.
-const storageKey = () => 'zljj:v1:' + seed
+const storageKey = () => (answer === answerFor(seed, true) ? 'zljj:v1:' : 'zljj:v2:') + seed
 function save() {
   try {
     const rows = historyRows.map(({word, sounds}) => ({word, sounds}))
@@ -208,9 +208,13 @@ function restore() {
   historyRows = []
   hints = []
   try {
+    $('previous').hidden = true
+    if (!legacy && answer !== answerFor(seed, true) && localStorage.getItem('zljj:v1:' + seed)) {
+      $('previous').hidden = false
+    }
     const state = JSON.parse(localStorage.getItem(storageKey()))
     if (!state) return
-    if (Array.isArray(state.hints)) hints = state.hints.filter(i => Number.isInteger(i) && i >= 0 && i < 4)
+    if (Array.isArray(state.hints)) hints = [...new Set(state.hints.filter(i => Number.isInteger(i) && i >= 0 && i < 4))]
     for (const row of state.rows.slice(0,LIMIT)) {
       if (typeof row?.word !== 'string' || !/^\p{Script=Han}{4}$/u.test(row.word) ||
           !Array.isArray(row.sounds) || spell(row.word).some(u => !u.sound)) continue
@@ -219,18 +223,19 @@ function restore() {
     }
   } catch { $('saveWarning').hidden = false }
 }
-function start(custom = '', updateURL = true) {
+function start(custom = '', previous = false) {
   isDaily = !custom
   seed = custom || dateSeed()
-  answer = answerFor(seed)
+  legacy = previous && !isDaily && answerFor(seed) !== answerFor(seed, true)
+  answer = answerFor(seed, legacy)
   target = spell(answer)
-  if (updateURL) {
-    const url = new URL(location.href)
-    if (custom) url.searchParams.set('seed', seed)
-    else url.searchParams.delete('seed')
-    history.replaceState(null, '', url)
-  }
-  $('mode').textContent = isDaily ? '每日一题' : '种子挑战'
+  const url = new URL(location.href)
+  if (custom) url.searchParams.set('seed', seed)
+  else url.searchParams.delete('seed')
+  if (legacy) url.searchParams.set('v', '1')
+  else url.searchParams.delete('v')
+  history.replaceState(null, '', url)
+  $('mode').textContent = isDaily ? '每日一题' : legacy ? '旧版挑战' : '种子挑战'
   $('label').textContent = isDaily ? seed.slice(0,4) + '.' + seed.slice(4,6) + '.' + seed.slice(6) : seed
   $('label').title = seed
   $('modeIcon').setAttribute('href',isDaily ? '#date' : '#number')
@@ -315,8 +320,10 @@ $('seedForm').onsubmit = event => {
   start(value)
 }
 $('today').onclick = $('daily').onclick = () => { $('seedDialog').close(); start() }
+$('previous').onclick = () => start(seed, true)
 $('again').onclick = () => start(randomSeed())
 $('how').onclick = () => {
+  $('wordCount').textContent = wordCount.toLocaleString('zh-CN')
   const units = spell('志在四方')
   const row = showRow({units, marks: grade(units, spell('四面八方'))}, true)
   $('demo').replaceChildren(...row.children)
@@ -324,25 +331,30 @@ $('how').onclick = () => {
 }
 
 function showHints() {
-  const available = [0,1,2,3].filter(i => !hints.includes(i) && !historyRows.some(row => row.marks[i].han === 'hit'))
-  const nodes = [el('p', '', '每次揭晓一个位置的完整拼音，不占猜词次数。使用提示会在战绩里注明。')]
-  for (const i of hints) {
-    const item = el('div', 'explain')
-    item.append('第 ' + (i + 1) + ' 字', el('strong', '', accented(target[i])))
-    nodes.push(item)
+  const available = target.map((_, i) => i).filter(i =>
+    !hints.includes(i) && !historyRows.some(row => row.marks[i].han === 'hit'))
+  const nodes = [el('p', '', '随机提示一个还没猜对的字。只显示拼音，不标声调和位置，也不占猜词次数。')]
+  if (hints.length) {
+    // Show an unordered bag of syllables, never index labels or empty slots.
+    // Keep ü, which is a distinct vowel. Repeated syllables stay visible.
+    const list = el('div', 'hintList')
+    const sounds = hints.map(i => target[i].initial + target[i].final).sort()
+    for (const sound of sounds) list.append(el('span', '', sound))
+    nodes.push(list)
   }
   if (available.length) {
-    const more = el('button', 'primary wide', '查看第 ' + (available[0] + 1) + ' 字拼音')
+    const more = el('button', 'primary wide', hints.length ? '再看一个拼音' : '查看拼音')
     more.onclick = () => {
-      hints.push(available[0])
+      hints.push(available[Math.floor(Math.random() * available.length)])
       save()
-      $('infoDialog').close()
       showHints()
     }
     nodes.push(more)
-  }
-  if (!available.length) nodes.push(el('p', '', '所有位置都已有线索。'))
-  openInfo('拼音提示', ...nodes)
+  } else nodes.push(el('p', '', '没有更多提示了。'))
+  if ($('infoDialog').open) {
+    $('details').replaceChildren(...nodes)
+    $('details').querySelector('button')?.focus()
+  } else openInfo('拼音提示', ...nodes)
 }
 $('hint').onclick = showHints
 $('lookup').onclick = () => {
@@ -384,7 +396,7 @@ async function copy(text, success) {
     field.select()
   }
 }
-const shareURL = () => location.origin + location.pathname + '?seed=' + seed
+const shareURL = () => location.origin + location.pathname + '?seed=' + seed + (legacy ? '&v=1' : '')
 $('share').onclick = () => copy(shareURL(), '本题链接已复制，发给朋友一起猜')
 $('score').onclick = () => {
   const result = historyRows.at(-1).word === answer ? historyRows.length : 'X'
@@ -413,5 +425,5 @@ window.addEventListener('resize', () => {
 let custom = ''
 try { custom = parseSeed(new URLSearchParams(location.search).get('seed') || '') }
 catch { notify('链接中的种子无效，已打开每日一题') }
-start(custom)
+start(custom, new URLSearchParams(location.search).get('v') === '1')
 theme(document.documentElement.dataset.theme === 'dark')

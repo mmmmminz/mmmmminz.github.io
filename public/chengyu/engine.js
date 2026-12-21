@@ -1,13 +1,27 @@
 import { readings, variants } from './pinyin.js'
 import { entries } from './words.js'
+import { additions } from './more.js'
 
 export const LIMIT = 10
 export const dimensions = ['han', 'initial', 'final', 'tone']
-const dictionary = new Map(entries.trim().split('\n').map(line => {
+const parse = data => data.trim().split('\n').map(line => {
   const [word, ...sounds] = line.split(' ')
   return [word, sounds]
-}))
-const words = [...dictionary.keys()]
+})
+const initialBank = new Map(parse(entries))
+const extra = parse(additions)
+const dictionary = new Map([...initialBank, ...extra])
+export const wordCount = dictionary.size
+
+// Make a contextual reading available even when the player uses the same
+// character in a guess that is not itself in the answer bank.
+for (const [word, sounds] of dictionary) {
+  Array.from(word).forEach((han, i) => {
+    if (readings[han] === sounds[i]) return
+    const choices = variants[han] ||= []
+    if (!choices.includes(sounds[i])) choices.push(sounds[i])
+  })
+}
 
 // Keep the order of the answer bank fixed so saved links stay reproducible.
 function mix(n) {
@@ -15,11 +29,24 @@ function mix(n) {
   n = Math.imul(n ^ (n >>> 15), 0x846ca68b)
   return (n ^ (n >>> 16)) >>> 0
 }
-const deck = words.slice()
-for (let i = deck.length - 1; i > 0; i--) {
-  const j = mix(i + 16804) % (i + 1)
-  ;[deck[i], deck[j]] = [deck[j], deck[i]]
+function shuffle(words) {
+  const deck = Array.from(words)
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = mix(i + 16804) % (i + 1)
+    ;[deck[i], deck[j]] = [deck[j], deck[i]]
+  }
+  return deck
 }
+const original = shuffle(initialBank.keys())
+const added = shuffle(extra.map(([word]) => word))
+const dayMs = 86400000
+const firstExpandedDay = Date.UTC(2026, 11, 22) / dayMs
+
+// Continue the original daily sequence, inserting new words at shuffled slots.
+// The last pre-expansion answer stays at the back of the old queue.
+let next = firstExpandedDay
+const daily = shuffle(dictionary.keys()).map(word =>
+  initialBank.has(word) ? original[next++ % original.length] : word)
 
 export function dateSeed(time = Date.now()) {
   return new Date(+time + 8 * 3600000).toISOString().slice(0, 10).replaceAll('-', '')
@@ -32,19 +59,25 @@ export function parseSeed(value) {
   return seed
 }
 
-export function answerFor(seed) {
+export function answerFor(seed, legacy = false) {
   // A date draws from a shuffled deck without repeats until all words are used.
   // Entering YYYYMMDD manually always reproduces the daily puzzle.
   if (/^[1-9]\d{7}$/.test(seed)) {
     const day = Date.UTC(+seed.slice(0, 4), +seed.slice(4, 6) - 1, +seed.slice(6))
     if (dateSeed(day) === seed) {
-      return deck[((day / 86400000) % deck.length + deck.length) % deck.length]
+      const number = day / dayMs
+      if (!legacy && number >= firstExpandedDay) return daily[(number - firstExpandedDay) % daily.length]
+      return original[((number % original.length) + original.length) % original.length]
     }
   }
   // Hash the digits as text, keeping leading zeros and arbitrary precision.
   let n = 2166136261
   for (const digit of seed) n = Math.imul(n ^ digit.charCodeAt(0), 16777619)
-  return deck[mix(n) % deck.length]
+  // Keep old mappings when the enlarged pool selects the original bank.
+  const hash = mix(n)
+  const slot = hash % dictionary.size
+  if (legacy || slot < original.length) return original[hash % original.length]
+  return added[slot - original.length]
 }
 
 export function optionsFor(word, index) {

@@ -7,11 +7,11 @@
   <meta name="description" content="十次机会，猜一个四字词语。用汉字、声母、韵母和声调寻找答案，或和朋友用同一串数字挑战同一道题。">
   <title>字里行间 · 四字猜词</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('zljj:theme') || 'light' } catch {}
   </script>
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -87,6 +87,7 @@
       <button id="share"><svg><use href="#link"/></svg>分享本题</button>
       <button id="today" hidden><svg><use href="#date"/></svg>回到今日</button>
     </footer>
+    <button id="previous" hidden>查看这个种子的旧版进度</button>
     <p id="saveWarning" hidden>浏览器未开启本地存储，刷新后进度可能丢失。</p>
     <noscript>请开启 JavaScript 后开始猜词。</noscript>
   </main>
@@ -98,7 +99,12 @@
     <div class="legend"><span class="hit">位置正确</span><span class="near">位置不对</span><span class="miss">未命中</span></div>
     <p>假设答案是「四面八方」，猜「志在四方」时，「方」完全正确，「四」位置不对。「志」没猜中，但韵母 <b>i</b> 和第四声都对了。</p>
     <p>每项先匹配正确位置，再从左到右匹配剩余次数。点已猜过的格子可以查看各项结果。</p>
+    <p>需要帮助时，点「提示」随机查看一个拼音。提示不带声调，不标位置，不占猜词次数。</p>
     <p>每日题在北京时间零点更新。输入相同的数字种子即可挑战同一题，包括以往的日期，如 20260101。</p>
+    <details class="about">
+      <summary>题库说明 · <span id="wordCount"></span> 个词</summary>
+      <p>题库按常见成语、日常用语和课本里的固定表达整理。扩充时参考了<a href="https://github.com/thunlp/THUOCL" target="_blank" rel="noopener noreferrer">清华大学开放中文词库</a>的新闻语料统计。拼音以 ICU 为基础，结合词语校对多音字，「一」「不」使用本调。</p>
+    </details>
     <button class="primary wide" data-close>开始猜词</button>
   </dialog>
 
