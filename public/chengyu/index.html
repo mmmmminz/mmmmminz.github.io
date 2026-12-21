@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7ef">
+  <meta name="description" content="十次机会，猜一个四字词语。用汉字、声母、韵母和声调寻找答案，或和朋友用同一串数字挑战同一道题。">
+  <title>字里行间 · 四字猜词</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('zljj:theme') || 'light' } catch {}
+  </script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.1 9a3 3 0 1 1 4.2 2.7q-1.3.6-1.3 2M12 17h.01" /></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9.2 9.2 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18M8 14h.1m4 0h.1m4 0h.1M8 17.5h.1m4 0h.1"/></symbol>
+    <symbol id="number" viewBox="0 0 24 24"><path d="M10 3 6 21M18 3l-4 18M3 9h18M2 15h18"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><g transform="rotate(14 12 12)"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3"/><path stroke-width="2.8" d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01"/></g></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></symbol>
+    <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-4-2 2.5-2.5a4.3 4.3 0 1 1 6 6L17 13m-4 4-2.5 2.5a4.3 4.3 0 1 1-6-6L7 11"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H5a2 2 0 0 0-2 2v10h1"/></symbol>
+  </svg>
+  <canvas id="landscape" aria-hidden="true"></canvas>
+  <header>
+    <div class="brand"><img src="mark.svg" width="34" height="34" alt="">字里行间</div>
+    <nav aria-label="游戏设置">
+      <button id="how"><svg><use href="#help"/></svg>玩法说明</button>
+      <i></i>
+      <button id="theme" aria-label="切换夜间模式"><svg><use href="#moon"/></svg></button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="heading">
+      <h1><span id="mode">每日一题</span></h1>
+      <div class="puzzle">
+        <span class="identifier"><svg><use id="modeIcon" href="#date"/></svg><span id="label"></span></span>
+        <i></i>
+        <button id="changeSeed"><svg><use href="#dice"/></svg>切换种子</button>
+      </div>
+    </div>
+
+    <div class="tools">
+      <div id="progress" aria-live="polite"></div>
+      <div>
+        <button id="hint"><svg><use href="#bulb"/></svg>提示</button>
+        <button id="lookup"><svg><use href="#grid"/></svg>速查表</button>
+      </div>
+    </div>
+
+    <div id="board" aria-label="猜词记录"></div>
+    <div class="legend">
+      <span class="hit">位置正确</span><span class="near">位置不对</span><span class="miss">未命中</span>
+    </div>
+
+    <section id="play">
+      <form id="entry" autocomplete="off">
+        <div class="guessBox">
+          <svg><use href="#pencil"/></svg>
+          <input id="guess" aria-label="输入四字词语" placeholder="输入四字词语" enterkeyhint="go" autocorrect="off" spellcheck="false">
+          <button type="button" id="clear" hidden aria-label="清空输入"><svg><use href="#close"/></svg></button>
+        </div>
+        <button class="primary" id="submit" type="submit">猜一下<svg><use href="#go"/></svg></button>
+      </form>
+      <div id="note" role="status"></div>
+    </section>
+
+    <section id="result" hidden aria-live="polite">
+      <h2 id="summary"></h2>
+      <div id="solution"></div>
+      <div class="actions">
+        <button id="score" class="secondary"><svg><use href="#copy"/></svg>复制战绩</button>
+        <button id="again" class="primary"><svg><use href="#dice"/></svg>再来一题</button>
+      </div>
+    </section>
+
+    <footer>
+      <button id="share"><svg><use href="#link"/></svg>分享本题</button>
+      <button id="today" hidden><svg><use href="#date"/></svg>回到今日</button>
+    </footer>
+    <p id="saveWarning" hidden>浏览器未开启本地存储，刷新后进度可能丢失。</p>
+    <noscript>请开启 JavaScript 后开始猜词。</noscript>
+  </main>
+
+  <dialog id="rulesDialog" aria-labelledby="rulesTitle">
+    <h2 id="rulesTitle">玩法说明</h2>
+    <p>十次机会，猜出一个四字词语。每个字的<strong>汉字、声母、韵母、声调</strong>分别标色。可以自由组合四个汉字。多音字可在提交前点字格选读音。</p>
+    <div id="demo" class="line"></div>
+    <div class="legend"><span class="hit">位置正确</span><span class="near">位置不对</span><span class="miss">未命中</span></div>
+    <p>假设答案是「四面八方」，猜「志在四方」时，「方」完全正确，「四」位置不对。「志」没猜中，但韵母 <b>i</b> 和第四声都对了。</p>
+    <p>每项先匹配正确位置，再从左到右匹配剩余次数。点已猜过的格子可以查看各项结果。</p>
+    <p>每日题在北京时间零点更新。输入相同的数字种子即可挑战同一题，包括以往的日期，如 20260101。</p>
+    <button class="primary wide" data-close>开始猜词</button>
+  </dialog>
+
+  <dialog id="seedDialog" aria-labelledby="seedTitle">
+    <h2 id="seedTitle">切换种子</h2>
+    <p>相同的数字串对应同一道题，开头的 0 会保留。留空即可回到今日题。</p>
+    <form id="seedForm" autocomplete="off">
+      <div class="seedBox">
+        <input id="seed" type="text" inputmode="numeric" enterkeyhint="go" placeholder="输入数字种子" aria-label="数字种子" autofocus>
+        <button type="button" id="roll" aria-label="生成随机种子"><svg><use href="#dice"/></svg>随机</button>
+      </div>
+      <div id="seedError" role="alert"></div>
+      <div class="actions">
+        <button type="button" id="daily" class="secondary">每日一题</button>
+        <button type="submit" class="primary">开始挑战<svg><use href="#go"/></svg></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="tableDialog" aria-labelledby="tableTitle">
+    <h2 id="tableTitle">拼音速查表</h2>
+    <p>根据已猜的词汇总。点棋盘上的字格，查看它在该位置的反馈。</p>
+    <div id="table"></div>
+    <div class="legend"><span class="hit">位置正确</span><span class="near">位置不对</span><span class="miss">未命中</span></div>
+  </dialog>
+
+  <dialog id="infoDialog" aria-labelledby="infoTitle">
+    <h2 id="infoTitle"></h2>
+    <div id="details"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
