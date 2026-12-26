@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>日和日语 · 零基础日语自学</title>
+  <meta name="description" content="从五十音开始，跟着 60 节中文讲解的日语课练发音、词汇和会话。附带分级听读、随堂测验和间隔复习。">
+  <meta name="theme-color" content="#faf9f5">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="coast.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="kana.js"></script>
+  <script defer src="basic.js"></script>
+  <script defer src="improve.js"></script>
+  <script defer src="reading.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#home" aria-label="日和日语首页"><img src="mark.svg" alt="">日和日语</a>
+  <nav aria-label="学习导航"></nav>
+  <div class="tools"></div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <noscript>开启浏览器的 JavaScript 后即可开始学习。</noscript>
+</main>
+<footer class="wrap"><span>日和日语</span><button data-action="settings">设置与进度备份</button></footer>
+<dialog aria-labelledby="modal-title" id="modal"></dialog>
+<div role="status" id="toast" hidden></div>
+<input type="file" id="file" hidden accept=".json,application/json">
+</body>
+</html>
